@@ -11,8 +11,13 @@ STATE_FILE = "state.json"
 def load_state():
   if os.path.exists(STATE_FILE):
     with open(STATE_FILE, "r") as f:
-      return json.load(f)
+      data = json.load(f)
+      if "enabled" not in data:
+        data["enabled"] = True
+      return data
   return {
+      "enabled": True,
+      "total_badges": 0,
       "badges": {},
       "gamepasses": {},
       "subplaces": {},
@@ -42,7 +47,6 @@ def send_alert(title, name, description, color=5814783):
 
 
 def fetch_all_cursor_pages(base_url):
-  """Loops through all Roblox v1/v2 API pages using nextPageCursor."""
   all_items = []
   cursor = ""
   while True:
@@ -56,7 +60,6 @@ def fetch_all_cursor_pages(base_url):
 
 
 def fetch_all_gamepasses(universe_id):
-  """Loops through all gamepass pages using pageToken."""
   all_passes = []
   page_token = ""
   base_url = f"https://apis.roblox.com/game-passes/v1/universes/{universe_id}/game-passes?passView=Full&pageSize=100"
@@ -71,7 +74,38 @@ def fetch_all_gamepasses(universe_id):
 
 
 def main():
-  # Optional flag to send a test Discord embed and exit
+  state = load_state()
+
+  # Handle Toggle Commands
+  if "--disable" in sys.argv:
+    if state.get("enabled", True):
+      state["enabled"] = False
+      save_state(state)
+      send_alert(
+          "🔴 Notifier Turned OFF",
+          "Void's IQ Obby Notifier",
+          "Scheduled checks are now paused. Run the workflow with 'Enable' to"
+          " resume.",
+          color=15158332,  # Red
+      )
+    return
+
+  if "--enable" in sys.argv:
+    if not state.get("enabled", True):
+      state["enabled"] = True
+      save_state(state)
+      send_alert(
+          "🟢 Notifier Turned ON",
+          "Void's IQ Obby Notifier",
+          "Scheduled checks are now active!",
+          color=3066993,  # Green
+      )
+
+  # Stop immediately if the notifier is turned off
+  if not state.get("enabled", True):
+    print("Notifier is currently turned OFF. Skipping check.")
+    return
+
   if "--test-discord" in sys.argv:
     send_alert(
         "✅ Webhook Connection Verified!",
@@ -81,7 +115,6 @@ def main():
     )
     return
 
-  state = load_state()
   first_run = not state["initialized"]
 
   # 1. Check Main Game Update Timestamp
@@ -133,7 +166,7 @@ def main():
   except Exception as e:
     print(f"Error checking subplaces: {e}")
 
-  # 3. Check All Badges & Badge Updates (Oldest to Newest)
+  # 3. Check All Badges, Awarded Counts, and Total Count (Oldest to Newest)
   badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   try:
     all_badges = fetch_all_cursor_pages(badge_url)
@@ -143,25 +176,39 @@ def main():
       bid = str(badge["id"])
       b_name = badge["name"]
       b_desc = badge.get("description") or "No description"
+      awarded_count = badge.get("statistics", {}).get("awardedCount", 0)
 
       if bid not in state["badges"]:
         if not first_run:
-          send_alert("🚨 New Badge Added!", b_name, b_desc)
+          send_alert(
+              "🚨 New Badge Added!",
+              b_name,
+              f"{b_desc}\nAll-time Awarded: {awarded_count:,}",
+          )
       else:
         old_badge = state["badges"][bid]
-        if old_badge["name"] != b_name or old_badge["description"] != b_desc:
+        if (
+            old_badge["name"] != b_name
+            or old_badge["description"] != b_desc
+            or old_badge.get("awarded_count") != awarded_count
+        ):
           if not first_run:
             send_alert(
                 "🔄 Badge Updated!",
                 f"**{b_name}** (ID: {bid})",
                 (
-                    f"**Old Desc:** {old_badge['description']}\n**New"
-                    f" Desc:** {b_desc}"
+                    f"**Old Desc:** {old_badge['description']}\n**New Desc:**"
+                    f" {b_desc}\n**Awarded Count:** {awarded_count:,}"
                 ),
             )
-      ordered_badges[bid] = {"name": b_name, "description": b_desc}
+      ordered_badges[bid] = {
+          "name": b_name,
+          "description": b_desc,
+          "awarded_count": awarded_count,
+      }
     if ordered_badges:
       state["badges"] = ordered_badges
+    state["total_badges"] = len(all_badges)
   except Exception as e:
     print(f"Error checking badges: {e}")
 
@@ -189,7 +236,6 @@ def main():
           )
       else:
         old_gp = state["gamepasses"][gid]
-        # Handle migration if old_gp was previously stored as a plain string
         if isinstance(old_gp, dict):
           if old_gp.get("name") != g_name or old_gp.get("status") != status_text:
             if not first_run:
