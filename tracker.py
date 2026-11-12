@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import requests
 
 UNIVERSE_ID = "8935072632"
@@ -33,10 +34,53 @@ def send_alert(title, name, description, color=5814783):
           "color": color,
       }]
   }
-  requests.post(WEBHOOK_URL, json=payload)
+  res = requests.post(WEBHOOK_URL, json=payload)
+  if res.status_code >= 400:
+    print(f"Discord Webhook Error ({res.status_code}): {res.text}")
+  else:
+    print(f"Sent Discord alert: {title} - {name}")
+
+
+def fetch_all_cursor_pages(base_url):
+  """Loops through all Roblox v1/v2 API pages using nextPageCursor."""
+  all_items = []
+  cursor = ""
+  while True:
+    url = f"{base_url}&cursor={cursor}" if cursor else base_url
+    res = requests.get(url).json()
+    all_items.extend(res.get("data", []))
+    cursor = res.get("nextPageCursor")
+    if not cursor:
+      break
+  return all_items
+
+
+def fetch_all_gamepasses(universe_id):
+  """Loops through all gamepass pages using pageToken."""
+  all_passes = []
+  page_token = ""
+  base_url = f"https://apis.roblox.com/game-passes/v1/universes/{universe_id}/game-passes?passView=Full&pageSize=100"
+  while True:
+    url = f"{base_url}&pageToken={page_token}" if page_token else base_url
+    res = requests.get(url).json()
+    all_passes.extend(res.get("gamePasses", []))
+    page_token = res.get("nextPageToken")
+    if not page_token:
+      break
+  return all_passes
 
 
 def main():
+  # Optional flag to send a test Discord embed and exit
+  if "--test-discord" in sys.argv:
+    send_alert(
+        "✅ Webhook Connection Verified!",
+        "Void's IQ Obby Notifier",
+        "Your Discord webhook is working and ready to receive game alerts.",
+        color=3066993,
+    )
+    return
+
   state = load_state()
   first_run = not state["initialized"]
 
@@ -63,80 +107,107 @@ def main():
   except Exception as e:
     print(f"Error checking game updates: {e}")
 
-  # 2. Check Subplaces
-  places_url = f"https://develop.roblox.com/v2/universes/{UNIVERSE_ID}/places?limit=50&sortOrder=Asc"
+  # 2. Check All Subplaces (Oldest to Newest)
+  places_url = f"https://develop.roblox.com/v2/universes/{UNIVERSE_ID}/places?limit=100&sortOrder=Asc"
   try:
-    places_res = requests.get(places_url).json()
-    if "data" in places_res:
-      for place in places_res["data"]:
-        pid = str(place["id"])
-        p_name = place.get("name", "Unknown Place")
+    all_places = fetch_all_cursor_pages(places_url)
+    all_places.sort(key=lambda x: int(x["id"]))
+    ordered_subplaces = {}
+    for place in all_places:
+      pid = str(place["id"])
+      p_name = place.get("name", "Unknown Place")
 
-        if pid not in state["subplaces"]:
-          state["subplaces"][pid] = p_name
-          if not first_run:
-            send_alert("🗺️ New Subplace Created!", p_name, f"Place ID: {pid}")
-        elif state["subplaces"][pid] != p_name:
-          if not first_run:
-            send_alert(
-                "✏️ Subplace Renamed!",
-                f"Old: {state['subplaces'][pid]} ➔ New: {p_name}",
-                f"Place ID: {pid}",
-            )
-          state["subplaces"][pid] = p_name
+      if pid not in state["subplaces"]:
+        if not first_run:
+          send_alert("🗺️ New Subplace Created!", p_name, f"Place ID: {pid}")
+      elif state["subplaces"][pid] != p_name:
+        if not first_run:
+          send_alert(
+              "✏️ Subplace Renamed!",
+              f"Old: {state['subplaces'][pid]} ➔ New: {p_name}",
+              f"Place ID: {pid}",
+          )
+      ordered_subplaces[pid] = p_name
+    if ordered_subplaces:
+      state["subplaces"] = ordered_subplaces
   except Exception as e:
     print(f"Error checking subplaces: {e}")
 
-  # 3. Check Badges & Badge Updates (Fixed plural /universes/)
-  badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=50&sortOrder=Desc"
+  # 3. Check All Badges & Badge Updates (Oldest to Newest)
+  badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   try:
-    badge_res = requests.get(badge_url).json()
-    if "data" in badge_res:
-      # Avoid pinging for existing badges if badges dict was previously empty
-      badges_empty = len(state["badges"]) == 0
-      for badge in badge_res["data"]:
-        bid = str(badge["id"])
-        b_name = badge["name"]
-        b_desc = badge.get("description") or "No description"
+    all_badges = fetch_all_cursor_pages(badge_url)
+    all_badges.sort(key=lambda x: int(x["id"]))
+    ordered_badges = {}
+    for badge in all_badges:
+      bid = str(badge["id"])
+      b_name = badge["name"]
+      b_desc = badge.get("description") or "No description"
 
-        if bid not in state["badges"]:
-          state["badges"][bid] = {"name": b_name, "description": b_desc}
-          if not first_run and not badges_empty:
-            send_alert("🚨 New Badge Added!", b_name, b_desc)
-        else:
-          old_badge = state["badges"][bid]
-          if old_badge["name"] != b_name or old_badge["description"] != b_desc:
-            if not first_run:
-              send_alert(
-                  "🔄 Badge Updated!",
-                  f"**{b_name}** (ID: {bid})",
-                  (
-                      f"**Old Desc:** {old_badge['description']}\n**New"
-                      f" Desc:** {b_desc}"
-                  ),
-              )
-            state["badges"][bid] = {"name": b_name, "description": b_desc}
+      if bid not in state["badges"]:
+        if not first_run:
+          send_alert("🚨 New Badge Added!", b_name, b_desc)
+      else:
+        old_badge = state["badges"][bid]
+        if old_badge["name"] != b_name or old_badge["description"] != b_desc:
+          if not first_run:
+            send_alert(
+                "🔄 Badge Updated!",
+                f"**{b_name}** (ID: {bid})",
+                (
+                    f"**Old Desc:** {old_badge['description']}\n**New"
+                    f" Desc:** {b_desc}"
+                ),
+            )
+      ordered_badges[bid] = {"name": b_name, "description": b_desc}
+    if ordered_badges:
+      state["badges"] = ordered_badges
   except Exception as e:
     print(f"Error checking badges: {e}")
 
-  # 4. Check Gamepasses (Updated to new apis.roblox.com endpoint)
-  gp_url = f"https://apis.roblox.com/game-passes/v1/universes/{UNIVERSE_ID}/game-passes?passView=Full&pageSize=50"
+  # 4. Check All Gamepasses (Oldest to Newest + Off-sale Status)
   try:
-    gp_res = requests.get(gp_url).json()
-    passes = gp_res.get("gamePasses", [])
-    gp_empty = len(state["gamepasses"]) == 0
-    for gp in passes:
+    all_passes = fetch_all_gamepasses(UNIVERSE_ID)
+    all_passes.sort(key=lambda x: int(x["id"]))
+    ordered_gamepasses = {}
+    for gp in all_passes:
       gid = str(gp["id"])
       g_name = gp["name"]
       price = gp.get("price")
+      is_for_sale = gp.get("isForSale", price is not None)
+
+      status_text = (
+          f"{price} Robux" if (is_for_sale and price is not None) else "Off-sale"
+      )
 
       if gid not in state["gamepasses"]:
-        state["gamepasses"][gid] = g_name
-        if not first_run and not gp_empty:
-          price_text = (
-              f"Price: {price} Robux" if price is not None else "Off-sale"
+        if not first_run:
+          send_alert(
+              "🛒 New Gamepass Added!",
+              g_name,
+              f"Status: {status_text}",
           )
-          send_alert("🛒 New Gamepass Added!", g_name, price_text)
+      else:
+        old_gp = state["gamepasses"][gid]
+        # Handle migration if old_gp was previously stored as a plain string
+        if isinstance(old_gp, dict):
+          if old_gp.get("name") != g_name or old_gp.get("status") != status_text:
+            if not first_run:
+              send_alert(
+                  "🏷️ Gamepass Updated!",
+                  f"**{g_name}** (ID: {gid})",
+                  (
+                      f"**Old:** {old_gp.get('name')} ({old_gp.get('status')})\n"
+                      f"**New:** {g_name} ({status_text})"
+                  ),
+              )
+
+      ordered_gamepasses[gid] = {
+          "name": g_name,
+          "status": status_text,
+      }
+    if ordered_gamepasses:
+      state["gamepasses"] = ordered_gamepasses
   except Exception as e:
     print(f"Error checking gamepasses: {e}")
 
