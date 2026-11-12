@@ -60,9 +60,7 @@ def fetch_all_cursor_pages(base_url):
 
 
 def fetch_badge_thumbnails(badge_ids):
-  """Fetches valid CDN image URLs for a list of badge IDs."""
   thumbnails = {}
-  # Roblox Thumbnails API accepts up to 100 IDs per request
   for i in range(0, len(badge_ids), 100):
     chunk = ",".join(str(bid) for bid in badge_ids[i : i + 100])
     url = f"https://thumbnails.roblox.com/v1/badges/icons?badgeIds={chunk}&size=150x150&format=Png&isCircular=false"
@@ -91,9 +89,11 @@ def fetch_all_gamepasses(universe_id):
 
 
 def send_badge_catalog():
-  """Fetches live badge data + icons and sends the full catalog to Discord."""
+  """Fetches live badge data and sends the strictly sorted catalog to Discord."""
   badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   all_badges = fetch_all_cursor_pages(badge_url)
+
+  # STRICT GLOBAL SORT: Sort all badges numerically by ID from lowest (oldest) to highest (newest)
   all_badges.sort(key=lambda x: int(x["id"]))
 
   if not all_badges:
@@ -108,7 +108,10 @@ def send_badge_catalog():
   send_alert(
       "🛡️ Void's IQ Obby - Badge Catalog",
       f"Total Badges in Game: **{len(all_badges)}**",
-      "Here is the complete list of badges ordered from oldest to newest:",
+      (
+          "Here is the complete list of badges strictly ordered from oldest to"
+          " newest:"
+      ),
       color=3066993,
   )
 
@@ -209,7 +212,7 @@ def main():
   except Exception as e:
     print(f"Error checking game updates: {e}")
 
-  # 2. Check Subplaces (Oldest to Newest)
+  # 2. Check Subplaces (Strictly Sorted)
   places_url = f"https://develop.roblox.com/v2/universes/{UNIVERSE_ID}/places?limit=100&sortOrder=Asc"
   try:
     all_places = fetch_all_cursor_pages(places_url)
@@ -226,7 +229,7 @@ def main():
   except Exception as e:
     print(f"Error checking subplaces: {e}")
 
-  # 3. Check Badges (Oldest to Newest + Live CDN Icons)
+  # 3. Check Badges (Strictly Sorted Globally)
   badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   try:
     all_badges = fetch_all_cursor_pages(badge_url)
@@ -279,7 +282,7 @@ def main():
   except Exception as e:
     print(f"Error checking badges: {e}")
 
-  # 4. Check Gamepasses (Oldest to Newest + Off-sale Status)
+  # 4. Check Gamepasses (Strictly Sorted)
   try:
     all_passes = fetch_all_gamepasses(UNIVERSE_ID)
     all_passes.sort(key=lambda x: int(x["id"]))
