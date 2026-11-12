@@ -31,19 +31,58 @@ def save_state(state):
     json.dump(state, f, indent=2)
 
 
-def send_alert(title, name, description, color=5814783):
-  payload = {
-      "embeds": [{
-          "title": title,
-          "description": f"**{name}**\n{description}",
-          "color": color,
-      }]
-  }
+def send_alert(title, name, description, color=5814783, image_url=None):
+  embed = {"title": title, "description": f"**{name}**\n{description}", "color": color}
+  if image_url:
+    embed["thumbnail"] = {"url": image_url}
+
+  payload = {"embeds": [embed]}
   res = requests.post(WEBHOOK_URL, json=payload)
   if res.status_code >= 400:
     print(f"Discord Webhook Error ({res.status_code}): {res.text}")
-  else:
-    print(f"Sent Discord alert: {title} - {name}")
+
+
+def send_badge_catalog(state):
+  """Sends all badges neatly organized in batches of up to 10 embeds."""
+  badges = state.get("badges", {})
+  if not badges:
+    send_alert("⚠️ Badge Catalog", "No badges found in state.json", "", color=15158332)
+    return
+
+  send_alert(
+      "🛡️ Void's IQ Obby - Badge Catalog",
+      f"Total Badges in Game: **{len(badges)}**",
+      "Here is the complete list of badges ordered from oldest to newest:",
+      color=3066993,
+  )
+
+  embeds_batch = []
+  for bid, data in badges.items():
+    icon_id = data.get("icon_id")
+    thumbnail_url = (
+        f"https://www.roblox.com/asset-thumbnail/image?assetId={icon_id}&width=150&height=150&format=png"
+        if icon_id
+        else None
+    )
+
+    embed = {
+        "title": data["name"],
+        "description": f"{data['description']}\n\n🏆 **Awarded All-Time:** `{data['awarded_count']:,}`\n🆔 *Badge ID: {bid}*",
+        "color": 5814783,
+    }
+    if thumbnail_url:
+      embed["thumbnail"] = {"url": thumbnail_url}
+
+    embeds_batch.append(embed)
+
+    # Discord allows max 10 embeds per webhook message
+    if len(embeds_batch) == 10:
+      requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
+      embeds_batch = []
+
+  # Send any remaining embeds
+  if embeds_batch:
+    requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
 
 
 def fetch_all_cursor_pages(base_url):
@@ -76,7 +115,6 @@ def fetch_all_gamepasses(universe_id):
 def main():
   state = load_state()
 
-  # Handle Toggle Commands
   if "--disable" in sys.argv:
     if state.get("enabled", True):
       state["enabled"] = False
@@ -84,9 +122,8 @@ def main():
       send_alert(
           "🔴 Notifier Turned OFF",
           "Void's IQ Obby Notifier",
-          "Scheduled checks are now paused. Run the workflow with 'Enable' to"
-          " resume.",
-          color=15158332,  # Red
+          "Scheduled checks are now paused.",
+          color=15158332,
       )
     return
 
@@ -98,19 +135,21 @@ def main():
           "🟢 Notifier Turned ON",
           "Void's IQ Obby Notifier",
           "Scheduled checks are now active!",
-          color=3066993,  # Green
+          color=3066993,
       )
 
-  # Stop immediately if the notifier is turned off
+  if "--send-catalog" in sys.argv:
+    send_badge_catalog(state)
+    return
+
   if not state.get("enabled", True):
-    print("Notifier is currently turned OFF. Skipping check.")
     return
 
   if "--test-discord" in sys.argv:
     send_alert(
         "✅ Webhook Connection Verified!",
         "Void's IQ Obby Notifier",
-        "Your Discord webhook is working and ready to receive game alerts.",
+        "Your Discord webhook is working.",
         color=3066993,
     )
     return
@@ -133,14 +172,14 @@ def main():
         send_alert(
             "🚀 Game Updated!",
             game_data.get("name", "Roblox Game"),
-            "The developer just pushed a studio update to the experience!",
+            "The developer just pushed a studio update!",
             color=16711680,
         )
       state["last_updated"] = current_updated
   except Exception as e:
     print(f"Error checking game updates: {e}")
 
-  # 2. Check All Subplaces (Oldest to Newest)
+  # 2. Check Subplaces
   places_url = f"https://develop.roblox.com/v2/universes/{UNIVERSE_ID}/places?limit=100&sortOrder=Asc"
   try:
     all_places = fetch_all_cursor_pages(places_url)
@@ -149,24 +188,15 @@ def main():
     for place in all_places:
       pid = str(place["id"])
       p_name = place.get("name", "Unknown Place")
-
-      if pid not in state["subplaces"]:
-        if not first_run:
-          send_alert("🗺️ New Subplace Created!", p_name, f"Place ID: {pid}")
-      elif state["subplaces"][pid] != p_name:
-        if not first_run:
-          send_alert(
-              "✏️ Subplace Renamed!",
-              f"Old: {state['subplaces'][pid]} ➔ New: {p_name}",
-              f"Place ID: {pid}",
-          )
+      if pid not in state["subplaces"] and not first_run:
+        send_alert("🗺️ New Subplace Created!", p_name, f"Place ID: {pid}")
       ordered_subplaces[pid] = p_name
     if ordered_subplaces:
       state["subplaces"] = ordered_subplaces
   except Exception as e:
     print(f"Error checking subplaces: {e}")
 
-  # 3. Check All Badges, Awarded Counts, and Total Count (Oldest to Newest)
+  # 3. Check Badges (Oldest to Newest + Icon Image ID)
   badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   try:
     all_badges = fetch_all_cursor_pages(badge_url)
@@ -177,34 +207,27 @@ def main():
       b_name = badge["name"]
       b_desc = badge.get("description") or "No description"
       awarded_count = badge.get("statistics", {}).get("awardedCount", 0)
+      icon_id = badge.get("iconImageId")
 
-      if bid not in state["badges"]:
-        if not first_run:
-          send_alert(
-              "🚨 New Badge Added!",
-              b_name,
-              f"{b_desc}\nAll-time Awarded: {awarded_count:,}",
-          )
-      else:
-        old_badge = state["badges"][bid]
-        if (
-            old_badge["name"] != b_name
-            or old_badge["description"] != b_desc
-            or old_badge.get("awarded_count") != awarded_count
-        ):
-          if not first_run:
-            send_alert(
-                "🔄 Badge Updated!",
-                f"**{b_name}** (ID: {bid})",
-                (
-                    f"**Old Desc:** {old_badge['description']}\n**New Desc:**"
-                    f" {b_desc}\n**Awarded Count:** {awarded_count:,}"
-                ),
-            )
+      thumbnail = (
+          f"https://www.roblox.com/asset-thumbnail/image?assetId={icon_id}&width=150&height=150&format=png"
+          if icon_id
+          else None
+      )
+
+      if bid not in state["badges"] and not first_run:
+        send_alert(
+            "🚨 New Badge Added!",
+            b_name,
+            f"{b_desc}\nAwarded All-Time: {awarded_count:,}",
+            image_url=thumbnail,
+        )
+
       ordered_badges[bid] = {
           "name": b_name,
           "description": b_desc,
           "awarded_count": awarded_count,
+          "icon_id": icon_id,
       }
     if ordered_badges:
       state["badges"] = ordered_badges
@@ -212,7 +235,7 @@ def main():
   except Exception as e:
     print(f"Error checking badges: {e}")
 
-  # 4. Check All Gamepasses (Oldest to Newest + Off-sale Status)
+  # 4. Check Gamepasses
   try:
     all_passes = fetch_all_gamepasses(UNIVERSE_ID)
     all_passes.sort(key=lambda x: int(x["id"]))
@@ -222,36 +245,14 @@ def main():
       g_name = gp["name"]
       price = gp.get("price")
       is_for_sale = gp.get("isForSale", price is not None)
-
       status_text = (
           f"{price} Robux" if (is_for_sale and price is not None) else "Off-sale"
       )
 
-      if gid not in state["gamepasses"]:
-        if not first_run:
-          send_alert(
-              "🛒 New Gamepass Added!",
-              g_name,
-              f"Status: {status_text}",
-          )
-      else:
-        old_gp = state["gamepasses"][gid]
-        if isinstance(old_gp, dict):
-          if old_gp.get("name") != g_name or old_gp.get("status") != status_text:
-            if not first_run:
-              send_alert(
-                  "🏷️ Gamepass Updated!",
-                  f"**{g_name}** (ID: {gid})",
-                  (
-                      f"**Old:** {old_gp.get('name')} ({old_gp.get('status')})\n"
-                      f"**New:** {g_name} ({status_text})"
-                  ),
-              )
+      if gid not in state["gamepasses"] and not first_run:
+        send_alert("🛒 New Gamepass Added!", g_name, f"Status: {status_text}")
 
-      ordered_gamepasses[gid] = {
-          "name": g_name,
-          "status": status_text,
-      }
+      ordered_gamepasses[gid] = {"name": g_name, "status": status_text}
     if ordered_gamepasses:
       state["gamepasses"] = ordered_gamepasses
   except Exception as e:
