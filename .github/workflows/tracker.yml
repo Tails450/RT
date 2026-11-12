@@ -14,6 +14,7 @@ on:
           - Run Normally
           - Enable
           - Disable
+          - Send Badge Catalog
       test_discord:
         description: 'Send a test message to Discord?'
         required: false
@@ -43,6 +44,8 @@ jobs:
             python tracker.py --disable
           elif [ "${{ github.event.inputs.action }}" == "Enable" ]; then
             python tracker.py --enable
+          elif [ "${{ github.event.inputs.action }}" == "Send Badge Catalog" ]; then
+            python tracker.py --send-catalog
           elif [ "${{ github.event.inputs.test_discord }}" == "true" ]; then
             python tracker.py --test-discord
           else
