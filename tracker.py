@@ -32,7 +32,11 @@ def save_state(state):
 
 
 def send_alert(title, name, description, color=5814783, image_url=None):
-  embed = {"title": title, "description": f"**{name}**\n{description}", "color": color}
+  embed = {
+      "title": title,
+      "description": f"**{name}**\n{description}",
+      "color": color,
+  }
   if image_url:
     embed["thumbnail"] = {"url": image_url}
 
@@ -40,49 +44,6 @@ def send_alert(title, name, description, color=5814783, image_url=None):
   res = requests.post(WEBHOOK_URL, json=payload)
   if res.status_code >= 400:
     print(f"Discord Webhook Error ({res.status_code}): {res.text}")
-
-
-def send_badge_catalog(state):
-  """Sends all badges neatly organized in batches of up to 10 embeds."""
-  badges = state.get("badges", {})
-  if not badges:
-    send_alert("⚠️ Badge Catalog", "No badges found in state.json", "", color=15158332)
-    return
-
-  send_alert(
-      "🛡️ Void's IQ Obby - Badge Catalog",
-      f"Total Badges in Game: **{len(badges)}**",
-      "Here is the complete list of badges ordered from oldest to newest:",
-      color=3066993,
-  )
-
-  embeds_batch = []
-  for bid, data in badges.items():
-    icon_id = data.get("icon_id")
-    thumbnail_url = (
-        f"https://www.roblox.com/asset-thumbnail/image?assetId={icon_id}&width=150&height=150&format=png"
-        if icon_id
-        else None
-    )
-
-    embed = {
-        "title": data["name"],
-        "description": f"{data['description']}\n\n🏆 **Awarded All-Time:** `{data['awarded_count']:,}`\n🆔 *Badge ID: {bid}*",
-        "color": 5814783,
-    }
-    if thumbnail_url:
-      embed["thumbnail"] = {"url": thumbnail_url}
-
-    embeds_batch.append(embed)
-
-    # Discord allows max 10 embeds per webhook message
-    if len(embeds_batch) == 10:
-      requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
-      embeds_batch = []
-
-  # Send any remaining embeds
-  if embeds_batch:
-    requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
 
 
 def fetch_all_cursor_pages(base_url):
@@ -98,6 +59,23 @@ def fetch_all_cursor_pages(base_url):
   return all_items
 
 
+def fetch_badge_thumbnails(badge_ids):
+  """Fetches valid CDN image URLs for a list of badge IDs."""
+  thumbnails = {}
+  # Roblox Thumbnails API accepts up to 100 IDs per request
+  for i in range(0, len(badge_ids), 100):
+    chunk = ",".join(str(bid) for bid in badge_ids[i : i + 100])
+    url = f"https://thumbnails.roblox.com/v1/badges/icons?badgeIds={chunk}&size=150x150&format=Png&isCircular=false"
+    try:
+      res = requests.get(url).json()
+      for item in res.get("data", []):
+        if item.get("state") == "Completed" and item.get("imageUrl"):
+          thumbnails[str(item["targetId"])] = item["imageUrl"]
+    except Exception as e:
+      print(f"Error fetching badge thumbnails: {e}")
+  return thumbnails
+
+
 def fetch_all_gamepasses(universe_id):
   all_passes = []
   page_token = ""
@@ -110,6 +88,58 @@ def fetch_all_gamepasses(universe_id):
     if not page_token:
       break
   return all_passes
+
+
+def send_badge_catalog():
+  """Fetches live badge data + icons and sends the full catalog to Discord."""
+  badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
+  all_badges = fetch_all_cursor_pages(badge_url)
+  all_badges.sort(key=lambda x: int(x["id"]))
+
+  if not all_badges:
+    send_alert(
+        "⚠️ Badge Catalog", "No badges found for this game.", "", color=15158332
+    )
+    return
+
+  badge_ids = [b["id"] for b in all_badges]
+  thumbnails = fetch_badge_thumbnails(badge_ids)
+
+  send_alert(
+      "🛡️ Void's IQ Obby - Badge Catalog",
+      f"Total Badges in Game: **{len(all_badges)}**",
+      "Here is the complete list of badges ordered from oldest to newest:",
+      color=3066993,
+  )
+
+  embeds_batch = []
+  for badge in all_badges:
+    bid = str(badge["id"])
+    b_name = badge["name"]
+    b_desc = badge.get("description") or "No description"
+    awarded_count = badge.get("statistics", {}).get("awardedCount", 0)
+    thumb_url = thumbnails.get(bid)
+
+    embed = {
+        "title": b_name,
+        "description": (
+            f"{b_desc}\n\n"
+            f"🏆 **Awarded All-Time:** `{awarded_count:,}`\n"
+            f"🆔 *Badge ID: {bid}*"
+        ),
+        "color": 5814783,
+    }
+    if thumb_url:
+      embed["thumbnail"] = {"url": thumb_url}
+
+    embeds_batch.append(embed)
+
+    if len(embeds_batch) == 10:
+      requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
+      embeds_batch = []
+
+  if embeds_batch:
+    requests.post(WEBHOOK_URL, json={"embeds": embeds_batch})
 
 
 def main():
@@ -139,7 +169,7 @@ def main():
       )
 
   if "--send-catalog" in sys.argv:
-    send_badge_catalog(state)
+    send_badge_catalog()
     return
 
   if not state.get("enabled", True):
@@ -179,7 +209,7 @@ def main():
   except Exception as e:
     print(f"Error checking game updates: {e}")
 
-  # 2. Check Subplaces
+  # 2. Check Subplaces (Oldest to Newest)
   places_url = f"https://develop.roblox.com/v2/universes/{UNIVERSE_ID}/places?limit=100&sortOrder=Asc"
   try:
     all_places = fetch_all_cursor_pages(places_url)
@@ -196,38 +226,52 @@ def main():
   except Exception as e:
     print(f"Error checking subplaces: {e}")
 
-  # 3. Check Badges (Oldest to Newest + Icon Image ID)
+  # 3. Check Badges (Oldest to Newest + Live CDN Icons)
   badge_url = f"https://badges.roblox.com/v1/universes/{UNIVERSE_ID}/badges?limit=100&sortOrder=Asc"
   try:
     all_badges = fetch_all_cursor_pages(badge_url)
     all_badges.sort(key=lambda x: int(x["id"]))
+    badge_ids = [b["id"] for b in all_badges]
+    thumbnails = fetch_badge_thumbnails(badge_ids)
+
     ordered_badges = {}
     for badge in all_badges:
       bid = str(badge["id"])
       b_name = badge["name"]
       b_desc = badge.get("description") or "No description"
       awarded_count = badge.get("statistics", {}).get("awardedCount", 0)
-      icon_id = badge.get("iconImageId")
-
-      thumbnail = (
-          f"https://www.roblox.com/asset-thumbnail/image?assetId={icon_id}&width=150&height=150&format=png"
-          if icon_id
-          else None
-      )
+      thumb_url = thumbnails.get(bid)
 
       if bid not in state["badges"] and not first_run:
         send_alert(
             "🚨 New Badge Added!",
             b_name,
             f"{b_desc}\nAwarded All-Time: {awarded_count:,}",
-            image_url=thumbnail,
+            image_url=thumb_url,
         )
+      elif bid in state["badges"]:
+        old_badge = state["badges"][bid]
+        if (
+            old_badge.get("name") != b_name
+            or old_badge.get("description") != b_desc
+        ):
+          if not first_run:
+            send_alert(
+                "🔄 Badge Updated!",
+                f"**{b_name}** (ID: {bid})",
+                (
+                    f"**Old Desc:** {old_badge.get('description')}\n"
+                    f"**New Desc:** {b_desc}\n"
+                    f"**Awarded Count:** {awarded_count:,}"
+                ),
+                image_url=thumb_url,
+            )
 
       ordered_badges[bid] = {
           "name": b_name,
           "description": b_desc,
           "awarded_count": awarded_count,
-          "icon_id": icon_id,
+          "icon_url": thumb_url,
       }
     if ordered_badges:
       state["badges"] = ordered_badges
@@ -235,7 +279,7 @@ def main():
   except Exception as e:
     print(f"Error checking badges: {e}")
 
-  # 4. Check Gamepasses
+  # 4. Check Gamepasses (Oldest to Newest + Off-sale Status)
   try:
     all_passes = fetch_all_gamepasses(UNIVERSE_ID)
     all_passes.sort(key=lambda x: int(x["id"]))
