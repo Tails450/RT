@@ -2,8 +2,23 @@ name: Roblox Game Notifier
 
 on:
   schedule:
-    - cron: '*/10 * * * *' # Runs automatically every 10 minutes
-  workflow_dispatch: # Allows you to run a manual test anytime from the Actions tab
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Notifier Action'
+        required: true
+        default: 'Run Normally'
+        type: choice
+        options:
+          - Run Normally
+          - Enable
+          - Disable
+      test_discord:
+        description: 'Send a test message to Discord?'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   run-tracker:
@@ -23,11 +38,26 @@ jobs:
       - name: Run script
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python tracker.py
+        run: |
+          if [ "${{ github.event.inputs.action }}" == "Disable" ]; then
+            python tracker.py --disable
+          elif [ "${{ github.event.inputs.action }}" == "Enable" ]; then
+            python tracker.py --enable
+          elif [ "${{ github.event.inputs.test_discord }}" == "true" ]; then
+            python tracker.py --test-discord
+          else
+            python tracker.py
+          fi
 
       - name: Save updated state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update tracker state [skip ci]" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Update tracker state [skip ci]"
+            git push
+          elif [ $(($(date +%s) - $(git log -1 --format=%ct))) -gt 3888000 ]; then
+            git commit --allow-empty -m "Keep workflow alive [skip ci]"
+            git push
+          fi
