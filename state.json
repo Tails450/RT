@@ -1,6 +1,175 @@
 {
-  "badges": {},
-  "gamepasses": {},
+  "badges": {
+    "1765239162314019": {
+      "name": "Prototype - IV",
+      "description": "Defeat Spectrum in a fight to the death.\n\nRarity: Legendary \u2606\u2606\u2606\u2606\u2606"
+    },
+    "3198424424830797": {
+      "name": "Prototype - III",
+      "description": "Finish the obby in polaris.\n\nRarity: Mythic \u2606\u2606\u2606\u2606"
+    },
+    "4481836159777531": {
+      "name": "Prototype - II",
+      "description": "Rarity: Transmitted \u2606\u2606\u2606"
+    },
+    "2238753224486915": {
+      "name": "Prototype - I",
+      "description": "Dont expect a challenge.\n\nRarity: Easy \u2606\u2606"
+    },
+    "143693090787706": {
+      "name": "IQ Null",
+      "description": "Obtained after reaching 250+ Soul score.\r\n\r\nRequest it gifted if you have reached it before it came out, or if you disconected."
+    },
+    "1229831575300447": {
+      "name": "Dullahan [ 2026 HALOWEEN ]",
+      "description": "req. verification !"
+    },
+    "1282471827452648": {
+      "name": "Graveyard [ 2026 HALOWEEN ]",
+      "description": "No description"
+    },
+    "2570262783951050": {
+      "name": "Zeta-XODUS",
+      "description": "100% The game.\nAt this point, the only thing left is to wait for the next update.\n\nRarity: Legendary \u2606\u2606\u2606\u2606\u2606 \nDifficulty: Transmitted \u2606\u2606\u2606"
+    },
+    "4251408367854710": {
+      "name": "IQ Myria - Taxis",
+      "description": "rewritten\n\nThis trophy is in one of the faraway planets."
+    },
+    "4335342682010352": {
+      "name": "- [ Fused ] - Zeta-F",
+      "description": "Has been reset again"
+    },
+    "4441765753828326": {
+      "name": "IQ Prototype - V",
+      "description": "Obtaining this requires a verification on the server.\n\n~~ THE END ~~\nThat's the story\n\n\nRarity : Legendary \u2606\u2606\u2606\u2606\u2606"
+    },
+    "2591205490545214": {
+      "name": "500k Visits Award",
+      "description": "Half a million, it wouldnt happen without all of you! | Credits to point for helping with the event + 500k concept :>"
+    },
+    "1747127171898902": {
+      "name": "Discover Your Curse",
+      "description": "A series of disconnected events.\nThis place is a part of the nexus that is out of reach.\n\n"
+    },
+    "4054235445634668": {
+      "name": "Secret Fusion",
+      "description": "No description"
+    },
+    "332491935592792": {
+      "name": "IQ 0.[5]",
+      "description": "No description"
+    },
+    "1628193952373335": {
+      "name": "Warping Device",
+      "description": "No description"
+    },
+    "235353030509906": {
+      "name": "The Old Wind's blessing",
+      "description": "No description"
+    },
+    "829421610986571": {
+      "name": "IQ 0",
+      "description": "Who knew that the smallest number would be hidden next to the biggest."
+    },
+    "835189975911901": {
+      "name": "Access to ???",
+      "description": "You passed his test. Get ready for what he prepared for you next.\n"
+    },
+    "639025402147275": {
+      "name": "IQ Alpha - L",
+      "description": "Non-Guarded item.\n"
+    },
+    "2454572152220571": {
+      "name": "IQ Zeta - MIDAS",
+      "description": "Non-guarded item.\nWitness the creation of a brand new world..."
+    },
+    "2238691855203632": {
+      "name": "Cosmic Dust",
+      "description": "This material is created during supernovas.\n"
+    },
+    "1925297862666401": {
+      "name": "1.1 Googolplane",
+      "description": "This is your new home."
+    },
+    "3851350850870383": {
+      "name": "-[ Fused ]- IQ PKS - 168",
+      "description": "The origin is completely unknown.\n\nFusing those specific trophies caused a multi-timeline error, creating this PKS-153 variant in the process.\n\n-- IQ PKS - 153 + IQ Zeta - NULL --\n"
+    },
+    "3104488029010660": {
+      "name": "-[ Fused ]- IQ 1 Googolplexianth",
+      "description": "Something made this trophy unstable...\n\nIQ 1.000 + Unstable Astrallium\nIs there a reason to why this is so common?...\n"
+    },
+    "2737170314474203": {
+      "name": "Unstable Astrallium",
+      "description": "As the name suggests, this is a sample of a dangerous element called Astrallium.\nIts used in weaponary like laser guns and lightsabers."
+    },
+    "530765107549666": {
+      "name": "Caged Small Star",
+      "description": "Used as a component for crafting items."
+    },
+    "447892062093522": {
+      "name": "Caged Small Blackhole",
+      "description": "Used as a component for crafting items."
+    },
+    "310188606285692": {
+      "name": "Caged Huge Star",
+      "description": "Used as a component for crafting items."
+    },
+    "532235190510438": {
+      "name": "Caged Huge Blackhole",
+      "description": "Used as a component for crafting items. "
+    },
+    "2453267729656405": {
+      "name": "[GUARDED] IQ Zeta - NULL\n",
+      "description": "\n!! Note: Leaking this item and its obtainment content will get you banned.\n\n-[ Cosmic King Betrayal - Route 1, \"Bad Ending.\" ]-\n- You did it...\n- But he had a trick ready.\n- He never wanted any good for you. \n- Was that hard to understand?\n\n*goes on and abandons the universe*"
+    },
+    "333457216306104": {
+      "name": "-[ Fused ]- IQ Alpha - ZV",
+      "description": "prolly will get replaced by XQ"
+    },
+    "1972449335010996": {
+      "name": "-[ Fused ]- IQ PKS - 153",
+      "description": "\n- { I was the first, i have seen EVERYTHING. } - \n- { Im waiting for you... } - \n- { Patiently. } -\n\n\n*Not a new IQ series...\n"
+    },
+    "2893465587816778": {
+      "name": "[GUARDED] IQ Zeta - ZODIAC",
+      "description": "\n!! Note: Leaking this item and its obtainment content will get you banned.\n\n-[ Cosmic King Betrayal - Route 2, \"Good Ending.\" ]-\n- You didnt listen, and possibly saved the universe.\n- We can only wait and see. After all, its the future's job to tell us.\n"
+    },
+    "3691930026076684": {
+      "name": "[GUARDED] IQ Afterburner ",
+      "description": "Note: Leaking the obtainment method for this badge will get you banned.\nLearn the past about the universe.\n\nPartial credit goes to the actual creator of the theme!!\n\n"
+    },
+    "1069216130704134": {
+      "name": "[GUARDED] IQ Prototype - IV",
+      "description": "Note: Leaking the obtainment method for this badge will get you banned.\nLets party!"
+    },
+    "3081072337390994": {
+      "name": "[GUARDED] IQ Prototype III",
+      "description": "Note: Leaking the obtainment method for this badge will get you banned.\nThey are getting STRONGER and STRONGER. The third prototype could errase entire solar systems in seconds.\nBut something was different with this prototype..."
+    },
+    "2930083098975335": {
+      "name": "[GUARDED] IQ Prototype - II",
+      "description": "Note: Leaking the obtainment method for this badge will get you banned.\nThis singularity caused the most destruction across the universe. It was stopped just as quickly."
+    },
+    "1597242022367814": {
+      "name": "[GUARDED] IQ Prototype - I",
+      "description": "Note: Leaking the obtainment method for this badge will get you banned.\nThe first prototype. This is just the beggining."
+    }
+  },
+  "gamepasses": {
+    "1867241988": "IQ 1 Googoltoll",
+    "1784177248": "Boombox",
+    "1779644014": "[PREORDER]  Triology Doppelg\u00e4ngers",
+    "1638430846": "[REWORKED!] Multiversal IQ Value Pack",
+    "1592238419": "Misc Tools: Value pack \u2122 \u00a9 (All rights reserved)",
+    "1863268029": "[PREORDER] Mandarynka in a glass",
+    "1789999312": "[LIMITED] Forever Blue Bundle",
+    "1780565234": "[LIMITED] Rayo's Number Medals",
+    "1641058297": "fund 1.3v ",
+    "1636403112": "[LIMITED] IQ -Inf",
+    "1592155871": "Christmas IQ's Pack \u2122 \u00a9"
+  },
   "subplaces": {
     "106271171103652": "...",
     "123515847223724": "........",
