@@ -21,7 +21,7 @@
     "171304077797536": {
       "name": "IQ 60 Uncentillion",
       "description": "Locked inside of the candy planet. \nThis planet's candy isnt really healthy, but it isnt too good either.",
-      "awarded_count": 23104,
+      "awarded_count": 23106,
       "icon_url": "https://tr.rbxcdn.com/180DAY-052e116abb170839fe86611a0c770fc0/150/150/Image/Png/noFilter"
     },
     "235353030509906": {
@@ -93,7 +93,7 @@
     "639025402147275": {
       "name": "IQ Alpha - L",
       "description": "Non-Guarded item.\n",
-      "awarded_count": 5694,
+      "awarded_count": 5695,
       "icon_url": "https://tr.rbxcdn.com/180DAY-9631af78e29773689fa7fde1f422ce3c/150/150/Image/Png/noFilter"
     },
     "650870393499873": {
@@ -285,7 +285,7 @@
     "2643842360153293": {
       "name": "IQ Black Hole",
       "description": "Lore",
-      "awarded_count": 25656,
+      "awarded_count": 25657,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59c68a885f2ab2212595f6af94a24d8f/150/150/Image/Png/noFilter"
     },
     "2737170314474203": {
@@ -309,14 +309,20 @@
     "2942042211294488": {
       "name": "IQ 10 Nonillion",
       "description": "No description",
-      "awarded_count": 22686,
+      "awarded_count": 22687,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2bdcc1aa4882774b5b751c793c52a313/150/150/Image/Png/noFilter"
     },
     "2950829612949643": {
       "name": "IQ 998 Uncentillion",
       "description": "Hint: looking at IQ 1k, go Right. [with cloud]",
-      "awarded_count": 15741,
+      "awarded_count": 15742,
       "icon_url": "https://tr.rbxcdn.com/180DAY-b383d75cb8eac38006ac0c984136d412/150/150/Image/Png/noFilter"
+    },
+    "3004928645714652": {
+      "name": "Gilded Warping Device",
+      "description": "Now with three choosable destinations!\r\n- The Prototype Nexus\r\n- Trials of the Dreamer\r\n- And `The end`.\r\nWarning: side effects are present, such as the user's hand getting turned into gold.\r\nThe Daybreak Project\u2122 is not responsible and wont take any responsibility if such were to happen",
+      "awarded_count": 0,
+      "icon_url": "https://tr.rbxcdn.com/180DAY-5cb43d4f326e0ebea0d6d644ccfb71a8/150/150/Image/Png/noFilter"
     },
     "3033894510801381": {
       "name": "-[Gifted Exclusive]- IQ 66 Decillion",
@@ -435,7 +441,7 @@
     "4216048342605545": {
       "name": "IQ 1 Centillion",
       "description": "The creation  of this trophy was caused by the collision of two planets.",
-      "awarded_count": 19749,
+      "awarded_count": 19752,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a1d29a400744e54a0442dfd93b81d472/150/150/Image/Png/noFilter"
     },
     "4251408367854710": {
@@ -547,5 +553,5 @@
   "last_updated": "2026-11-22T19:48:09.569Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 77
+  "total_badges": 78
 }
