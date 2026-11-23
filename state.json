@@ -39,7 +39,7 @@
     "310188606285692": {
       "name": "Caged Huge Star",
       "description": "Used as a component for crafting items.",
-      "awarded_count": 6621,
+      "awarded_count": 6622,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4fb5d43419cdb1df36ec60146be93e43/150/150/Image/Png/noFilter"
     },
     "332491935592792": {
@@ -81,7 +81,7 @@
     "532235190510438": {
       "name": "Caged Huge Blackhole",
       "description": "Used as a component for crafting items. ",
-      "awarded_count": 6844,
+      "awarded_count": 6845,
       "icon_url": "https://tr.rbxcdn.com/180DAY-6416e2a3ab3966d9c6d3e8e84f83ab84/150/150/Image/Png/noFilter"
     },
     "534020075460171": {
@@ -93,7 +93,7 @@
     "628243407627675": {
       "name": "[GUARDED] IQ ALPHA - XV",
       "description": "Seen the O.W.?\nNote: Leaking the obtainment method for this badge will get you banned.",
-      "awarded_count": 6937,
+      "awarded_count": 6938,
       "icon_url": "https://tr.rbxcdn.com/180DAY-b2eeeb7f8f9f7a90753111f4f060c821/150/150/Image/Png/noFilter"
     },
     "639025402147275": {
@@ -150,12 +150,6 @@
       "awarded_count": 15738,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4633bd6210f618a4a5dfc32970845206/150/150/Image/Png/noFilter"
     },
-    "1229831575300447": {
-      "name": "Dullahan [ 2026 HALOWEEN ]",
-      "description": "req. verification !",
-      "awarded_count": 6,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-0c9542e5c10c955476c5b6cd25fb2a8e/150/150/Image/Png/noFilter"
-    },
     "1386761619059715": {
       "name": "Blackhole Mk2",
       "description": "-[ UNOBTAINABLE ]-\n",
@@ -182,7 +176,7 @@
     },
     "1747127171898902": {
       "name": "Discover Your Curse",
-      "description": "A series of disconnected events.\nThis place is a part of the nexus that is out of reach.\nNOTE: This probably wont be obtainable, but i'll try to make it a cool secret :)\n\n",
+      "description": "A series of disconnected events.\nThis place is a part of the nexus that is out of reach.\nNOTE: This probably wont be obtainable, but i'll try to make it a cool secret :)\n\nRarity: Unfathomable \u2606\u2606\u2606\u2606\u2606\u2be8 ",
       "awarded_count": 2,
       "icon_url": "https://tr.rbxcdn.com/180DAY-8bf913f418c2e5f8c696effe188a8614/150/150/Image/Png/noFilter"
     },
@@ -213,7 +207,7 @@
     "1972449335010996": {
       "name": "-[ Fused ]- IQ PKS - 153",
       "description": "\n- { I was the first, i have seen EVERYTHING. } - \n- { Im waiting for you... } - \n- { Patiently. } -\n\n\n*Not a new IQ series...\n",
-      "awarded_count": 5020,
+      "awarded_count": 5021,
       "icon_url": "https://tr.rbxcdn.com/180DAY-06eb1e37e6689070424a92228fb44632/150/150/Image/Png/noFilter"
     },
     "1992549389612156": {
@@ -339,7 +333,7 @@
     "3104488029010660": {
       "name": "-[ Fused ]- IQ 1 Googolplexianth",
       "description": "Something made this trophy unstable...\n\nIQ 1.000 + Unstable Astrallium\nIs there a reason to why this is so common?...\n",
-      "awarded_count": 7152,
+      "awarded_count": 7153,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2e404ed3067bfad7f63a0fea79810323/150/150/Image/Png/noFilter"
     },
     "3126718427747209": {
@@ -393,7 +387,7 @@
     "3527479360981113": {
       "name": "IQ 1000",
       "description": "Most likely your first ever IQ Trophy you get right after joining this game.\nYou might not even remember when you got it!",
-      "awarded_count": 44440,
+      "awarded_count": 44441,
       "icon_url": "https://tr.rbxcdn.com/180DAY-1a67b456394ef332bf7937ae8d30e069/150/150/Image/Png/noFilter"
     },
     "3549139812546641": {
@@ -568,8 +562,8 @@
     "136278364647958": "*^*(!@%($*)&(!@&)%!@)%$!%*$*",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-11-23T18:40:26.281Z",
+  "last_updated": "2026-11-23T18:48:31.429Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 81
+  "total_badges": 80
 }
