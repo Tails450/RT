@@ -67,7 +67,7 @@
       "icon_url": "https://tr.rbxcdn.com/180DAY-55af9488deafa44ccdad60454fc046a4/150/150/Image/Png/noFilter"
     },
     "377340355859358": {
-      "name": "IQ 10.000",
+      "name": "IQ 750",
       "description": "777 Will make it one day",
       "awarded_count": 35467,
       "icon_url": "https://tr.rbxcdn.com/180DAY-ca75ebd1595ba45cf735df5921fd461b/150/150/Image/Png/noFilter"
@@ -456,6 +456,12 @@
       "awarded_count": 17346,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a3573efdcb3b672b9fc252f485a81744/150/150/Image/Png/noFilter"
     },
+    "4173854198416157": {
+      "name": "IQ 100.000",
+      "description": "Now you can almost get a cloud",
+      "awarded_count": 0,
+      "icon_url": "https://tr.rbxcdn.com/180DAY-506c6909c917f9695412a5b72d1e0569/150/150/Image/Png/noFilter"
+    },
     "4216048342605545": {
       "name": "IQ 1 Centillion",
       "description": "The creation  of this trophy was caused by the collision of two planets.",
@@ -577,5 +583,5 @@
   "last_updated": "2026-11-27T21:26:15.914Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 82
+  "total_badges": 83
 }
