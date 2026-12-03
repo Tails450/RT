@@ -54,12 +54,6 @@
       "awarded_count": 372,
       "icon_url": "https://tr.rbxcdn.com/180DAY-5d26762fa69ee10f9e267caf1dd1be44/150/150/Image/Png/noFilter"
     },
-    "333457216306104": {
-      "name": "-[ Fused ]- IQ Alpha - ZV",
-      "description": "prolly will get replaced by XQ",
-      "awarded_count": 1971,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-efb16dd490dcf5cd4f8702d37b8b5076/150/150/Image/Png/noFilter"
-    },
     "367624790600726": {
       "name": "[Legacy ver.] IQ Life",
       "description": "Gifted exclusive from events/guarded events.\n--- I created them all....",
@@ -583,5 +577,5 @@
   "last_updated": "2026-12-03T16:09:36.087Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 83
+  "total_badges": 82
 }
