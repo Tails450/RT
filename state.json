@@ -15,7 +15,7 @@
     "83244422672846": {
       "name": "-[Fused]- IQ Alpha - X",
       "description": "Summoning this alpha requires to merge strong singularities together.\nThis alpha is huge, it towers over every single one of it's kind, which causes other alphas to fear it.\nFusion hint: IQ Ascencion + ...",
-      "awarded_count": 1891,
+      "awarded_count": 1892,
       "icon_url": "https://tr.rbxcdn.com/180DAY-cdf12650bc4ce8016e0a81e621a711f5/150/150/Image/Png/noFilter"
     },
     "143693090787706": {
@@ -306,12 +306,6 @@
       "awarded_count": 543,
       "icon_url": "https://tr.rbxcdn.com/180DAY-555eba5a000ffd403e072c3f49f7b305/150/150/Image/Png/noFilter"
     },
-    "2921254449868988": {
-      "name": "IQ 100,000",
-      "description": "There is a path somewhere...",
-      "awarded_count": 45019,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-3b41ef1a476577d05218df926a636578/150/150/Image/Png/noFilter"
-    },
     "2942042211294488": {
       "name": "IQ 10 Nonillion",
       "description": "No description",
@@ -574,8 +568,8 @@
     "136278364647958": "\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-12-03T16:09:36.087Z",
+  "last_updated": "2026-12-03T19:50:38.225Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 82
+  "total_badges": 81
 }
