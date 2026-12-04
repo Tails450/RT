@@ -9,7 +9,7 @@
     "42914891867726": {
       "name": "IQ 2M",
       "description": "Forged out of dark matter",
-      "awarded_count": 26436,
+      "awarded_count": 26437,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a6d1d3fc6edc4ce60b7c65fe65955422/150/150/Image/Png/noFilter"
     },
     "83244422672846": {
@@ -117,7 +117,7 @@
     "820518134600889": {
       "name": "IQ Infinity",
       "description": "No description",
-      "awarded_count": 16459,
+      "awarded_count": 16460,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2e1650c3e024022100d2fb7ef810a29e/150/150/Image/Png/noFilter"
     },
     "829421610986571": {
@@ -189,7 +189,7 @@
     "1844228922107051": {
       "name": "The Faster Cloud",
       "description": "Found in a extra moon  orbiting the earth.",
-      "awarded_count": 17791,
+      "awarded_count": 17792,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59f87da2e1ef58f35649857db33de3b7/150/150/Image/Png/noFilter"
     },
     "1923759514091219": {
@@ -281,6 +281,12 @@
       "description": "Consider this an achievement, not a challenge.\nObtainable after 100%-ing the game, after ascending and getting every Alpha, Paragon and PKS.\n\nRarity: Legendary \u2606\u2606\u2606\u2606\u2606 \nDifficulty: Transmitted \u2606\u2606\u2606",
       "awarded_count": 7,
       "icon_url": "https://tr.rbxcdn.com/180DAY-17d504a519523b8bf3bb4aebd2f9076b/150/150/Image/Png/noFilter"
+    },
+    "2613779008199113": {
+      "name": "IQ 10 Centillion",
+      "description": "It may be spotted at a copy of our earth.",
+      "awarded_count": 0,
+      "icon_url": null
     },
     "2639420821046369": {
       "name": "[GUARDED] IQ ALPHA - V",
@@ -568,8 +574,8 @@
     "136278364647958": "\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-12-04T06:21:30.389Z",
+  "last_updated": "2026-12-04T07:16:30.975Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 81
+  "total_badges": 82
 }
