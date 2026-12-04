@@ -9,7 +9,7 @@
     "42914891867726": {
       "name": "IQ 2M",
       "description": "Forged out of dark matter",
-      "awarded_count": 26437,
+      "awarded_count": 26438,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a6d1d3fc6edc4ce60b7c65fe65955422/150/150/Image/Png/noFilter"
     },
     "83244422672846": {
@@ -27,7 +27,7 @@
     "171304077797536": {
       "name": "IQ 60 Uncentillion",
       "description": "Locked inside of the candy planet. \nThis planet's candy isnt really healthy, but it isnt too good either.",
-      "awarded_count": 23437,
+      "awarded_count": 23438,
       "icon_url": "https://tr.rbxcdn.com/180DAY-052e116abb170839fe86611a0c770fc0/150/150/Image/Png/noFilter"
     },
     "235353030509906": {
@@ -39,7 +39,7 @@
     "310188606285692": {
       "name": "Caged Huge Star",
       "description": "Used as a component for crafting items.",
-      "awarded_count": 6767,
+      "awarded_count": 6768,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4efff20c4c5316ce64538f9a9226b5d1/150/150/Image/Png/noFilter"
     },
     "328364227983505": {
@@ -195,7 +195,7 @@
     "1923759514091219": {
       "name": "IQ 10000",
       "description": "Wow, not bad!",
-      "awarded_count": 55863,
+      "awarded_count": 55864,
       "icon_url": "https://tr.rbxcdn.com/180DAY-9ef0f72c7ef2b4e3c02dcf142cc2c99f/150/150/Image/Png/noFilter"
     },
     "1925297862666401": {
@@ -222,6 +222,12 @@
       "awarded_count": 64,
       "icon_url": "https://tr.rbxcdn.com/180DAY-ca8ec10733d82e2b450d9415318d1ac7/150/150/Image/Png/noFilter"
     },
+    "2040319086861825": {
+      "name": "Inactive Blackhole",
+      "description": "No description",
+      "awarded_count": 0,
+      "icon_url": "https://tr.rbxcdn.com/180DAY-0c9542e5c10c955476c5b6cd25fb2a8e/150/150/Image/Png/noFilter"
+    },
     "2132566439290406": {
       "name": "IQ 1 Million",
       "description": "In the obby left to IQ 10k",
@@ -243,7 +249,7 @@
     "2238691855203632": {
       "name": "Cosmic Dust",
       "description": "This material is created during supernovas.\n",
-      "awarded_count": 6015,
+      "awarded_count": 6016,
       "icon_url": "https://tr.rbxcdn.com/180DAY-99536a37534bc695a1cf4ff32c1ca5e3/150/150/Image/Png/noFilter"
     },
     "2238753224486915": {
@@ -297,7 +303,7 @@
     "2643842360153293": {
       "name": "IQ Black Hole",
       "description": "Lore",
-      "awarded_count": 26008,
+      "awarded_count": 26009,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59c68a885f2ab2212595f6af94a24d8f/150/150/Image/Png/noFilter"
     },
     "2737170314474203": {
@@ -459,7 +465,7 @@
     "4216048342605545": {
       "name": "IQ 1 Centillion",
       "description": "The creation  of this trophy was caused by the collision of two planets.",
-      "awarded_count": 20048,
+      "awarded_count": 20049,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a1d29a400744e54a0442dfd93b81d472/150/150/Image/Png/noFilter"
     },
     "4251408367854710": {
@@ -574,8 +580,8 @@
     "136278364647958": "\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-12-04T07:16:30.975Z",
+  "last_updated": "2026-12-04T08:28:47.647Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 82
+  "total_badges": 83
 }
