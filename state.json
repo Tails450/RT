@@ -27,7 +27,7 @@
     "171304077797536": {
       "name": "IQ 60 Uncentillion",
       "description": "Locked inside of the candy planet. \nThis planet's candy isnt really healthy, but it isnt too good either.",
-      "awarded_count": 23536,
+      "awarded_count": 23537,
       "icon_url": "https://tr.rbxcdn.com/180DAY-052e116abb170839fe86611a0c770fc0/150/150/Image/Png/noFilter"
     },
     "235353030509906": {
@@ -171,7 +171,7 @@
     "1613373431768894": {
       "name": "IQ 1 Trillion",
       "description": "Forged from a very cold , resistant and transparent gem. ",
-      "awarded_count": 9744,
+      "awarded_count": 9745,
       "icon_url": "https://tr.rbxcdn.com/180DAY-f360d5ad9cef55c2573c2ab7cf312dc3/150/150/Image/Png/noFilter"
     },
     "1628193952373335": {
@@ -234,6 +234,12 @@
       "awarded_count": 0,
       "icon_url": "https://tr.rbxcdn.com/180DAY-f747448523eaa9591061cb95be717dfc/150/150/Image/Png/noFilter"
     },
+    "2106925297921424": {
+      "name": "1M Visits award",
+      "description": "TYSM!!!",
+      "awarded_count": 0,
+      "icon_url": null
+    },
     "2132566439290406": {
       "name": "IQ 1 Million",
       "description": "In the obby left to IQ 10k",
@@ -243,7 +249,7 @@
     "2208394468025709": {
       "name": "IQ 1 Quintillion",
       "description": "This gives you the cloud item.\nForged from a extremely rare form of emerald, that replicates itself indefinitely when under the right conditions.\n",
-      "awarded_count": 47769,
+      "awarded_count": 47770,
       "icon_url": "https://tr.rbxcdn.com/180DAY-1ce0709ad8cec3ef0d80bf8e1a6fc1a6/150/150/Image/Png/noFilter"
     },
     "2208744716221381": {
@@ -285,7 +291,7 @@
     "2559093211122156": {
       "name": "IQ 105 Centillion",
       "description": "This trophy is forged from the same gem as 1 Qi but compressed, somehow giving it gravitational powers.",
-      "awarded_count": 18340,
+      "awarded_count": 18341,
       "icon_url": "https://tr.rbxcdn.com/180DAY-f1a36257c818149a3769c7cb8d1e07c0/150/150/Image/Png/noFilter"
     },
     "2570262783951050": {
@@ -309,7 +315,7 @@
     "2643842360153293": {
       "name": "IQ Black Hole",
       "description": "Lore",
-      "awarded_count": 26107,
+      "awarded_count": 26108,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59c68a885f2ab2212595f6af94a24d8f/150/150/Image/Png/noFilter"
     },
     "2737170314474203": {
@@ -333,13 +339,13 @@
     "2942042211294488": {
       "name": "IQ 10 Nonillion",
       "description": "No description",
-      "awarded_count": 23096,
+      "awarded_count": 23098,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2bdcc1aa4882774b5b751c793c52a313/150/150/Image/Png/noFilter"
     },
     "2950829612949643": {
       "name": "IQ 998 Uncentillion",
       "description": "Light four ominous candles...",
-      "awarded_count": 16063,
+      "awarded_count": 16064,
       "icon_url": "https://tr.rbxcdn.com/180DAY-0f1976af0775d1bece5c162496d68c6e/150/150/Image/Png/noFilter"
     },
     "3004928645714652": {
@@ -417,7 +423,7 @@
     "3549139812546641": {
       "name": "IQ 1111",
       "description": "[???]\n\n- It reminds me of something\n- Something to do with sadness\n- Something huge\n- Something unfathomable\n- Something that outscales the universe\n- Something with infinite might\n- Something",
-      "awarded_count": 28966,
+      "awarded_count": 28967,
       "icon_url": "https://tr.rbxcdn.com/180DAY-3b825262f6b192ac31c1e4da7f94a9c1/150/150/Image/Png/noFilter"
     },
     "3667262625682342": {
@@ -477,7 +483,7 @@
     "4216048342605545": {
       "name": "IQ 1 Centillion",
       "description": "The creation  of this trophy was caused by the collision of two planets.",
-      "awarded_count": 20140,
+      "awarded_count": 20141,
       "icon_url": "https://tr.rbxcdn.com/180DAY-a1d29a400744e54a0442dfd93b81d472/150/150/Image/Png/noFilter"
     },
     "4251408367854710": {
@@ -595,5 +601,5 @@
   "last_updated": "2026-12-06T17:01:49.666Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 85
+  "total_badges": 86
 }
