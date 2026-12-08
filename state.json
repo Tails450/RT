@@ -210,6 +210,12 @@
       "awarded_count": 14971,
       "icon_url": "https://tr.rbxcdn.com/180DAY-358999693dfe0017025cf1889f0d6e2e/150/150/Image/Png/noFilter"
     },
+    "1936970503919227": {
+      "name": "Sky Guardian",
+      "description": "No description",
+      "awarded_count": 0,
+      "icon_url": "https://tr.rbxcdn.com/180DAY-0c9542e5c10c955476c5b6cd25fb2a8e/150/150/Image/Png/noFilter"
+    },
     "1972449335010996": {
       "name": "-[ Fused ]- IQ PKS - 153",
       "description": "\n- { I was the first, i have seen EVERYTHING. } - \n- { Im waiting for you... } - \n- { Patiently. } -\n\n\n*Not a new IQ series...\n",
@@ -601,5 +607,5 @@
   "last_updated": "2026-12-08T14:42:56.601Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 86
+  "total_badges": 87
 }
