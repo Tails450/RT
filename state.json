@@ -75,13 +75,13 @@
     "447892062093522": {
       "name": "Caged Small Blackhole",
       "description": "Used as a component for crafting items.",
-      "awarded_count": 20102,
+      "awarded_count": 20103,
       "icon_url": "https://tr.rbxcdn.com/180DAY-6aca1fe5d977053998bd822a6a427845/150/150/Image/Png/noFilter"
     },
     "530765107549666": {
       "name": "Caged Small Star",
       "description": "Used as a component for crafting items.",
-      "awarded_count": 20562,
+      "awarded_count": 20563,
       "icon_url": "https://tr.rbxcdn.com/180DAY-0fc46d02613b634e92aa3af33339dfbb/150/150/Image/Png/noFilter"
     },
     "532235190510438": {
@@ -159,7 +159,7 @@
     "1170006698267977": {
       "name": "IQ 29 Octillion",
       "description": "Obtained by finding a weapon somewhere in space. [HINT: Fly up]\nIts a hammer...",
-      "awarded_count": 16182,
+      "awarded_count": 16183,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4633bd6210f618a4a5dfc32970845206/150/150/Image/Png/noFilter"
     },
     "1386761619059715": {
@@ -201,7 +201,7 @@
     "1844228922107051": {
       "name": "The Faster Cloud",
       "description": "Found in a extra moon  orbiting the earth.",
-      "awarded_count": 17986,
+      "awarded_count": 17987,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59f87da2e1ef58f35649857db33de3b7/150/150/Image/Png/noFilter"
     },
     "1923759514091219": {
@@ -213,7 +213,7 @@
     "1925297862666401": {
       "name": "1.1 Googolplane",
       "description": "This is your new home.",
-      "awarded_count": 15030,
+      "awarded_count": 15031,
       "icon_url": "https://tr.rbxcdn.com/180DAY-358999693dfe0017025cf1889f0d6e2e/150/150/Image/Png/noFilter"
     },
     "1936970503919227": {
@@ -315,7 +315,7 @@
     "2737170314474203": {
       "name": "Unstable Astrallium",
       "description": "As the name suggests, this is a sample of a dangerous element called Astrallium.\nIts used in weaponary like laser guns and lightsabers.",
-      "awarded_count": 19657,
+      "awarded_count": 19658,
       "icon_url": "https://tr.rbxcdn.com/180DAY-c861c5df35a23066ed8bd627ec8e1757/150/150/Image/Png/noFilter"
     },
     "2876652982327851": {
@@ -327,7 +327,7 @@
     "2942042211294488": {
       "name": "IQ 10 Nonillion",
       "description": "No description",
-      "awarded_count": 23212,
+      "awarded_count": 23213,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2bdcc1aa4882774b5b751c793c52a313/150/150/Image/Png/noFilter"
     },
     "2950829612949643": {
@@ -399,7 +399,7 @@
     "3491769421555811": {
       "name": "IQ 666",
       "description": "Under the map... I wonder where it was before?",
-      "awarded_count": 22584,
+      "awarded_count": 22585,
       "icon_url": "https://tr.rbxcdn.com/180DAY-29c7b76119b24633a7a7c5bca3c2d2c7/150/150/Image/Png/noFilter"
     },
     "3527479360981113": {
@@ -588,7 +588,7 @@
     "136278364647958": "\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-12-11T21:39:22.841Z",
+  "last_updated": "2026-12-11T21:47:30.625Z",
   "initialized": true,
   "enabled": true,
   "total_badges": 84
