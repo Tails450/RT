@@ -159,7 +159,7 @@
     "1170006698267977": {
       "name": "IQ 29 Octillion",
       "description": "Obtained by finding a weapon somewhere in space. [HINT: Fly up]\nIts a hammer...",
-      "awarded_count": 16180,
+      "awarded_count": 16181,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4633bd6210f618a4a5dfc32970845206/150/150/Image/Png/noFilter"
     },
     "1386761619059715": {
@@ -201,13 +201,13 @@
     "1844228922107051": {
       "name": "The Faster Cloud",
       "description": "Found in a extra moon  orbiting the earth.",
-      "awarded_count": 17984,
+      "awarded_count": 17985,
       "icon_url": "https://tr.rbxcdn.com/180DAY-59f87da2e1ef58f35649857db33de3b7/150/150/Image/Png/noFilter"
     },
     "1923759514091219": {
       "name": "IQ 10000",
       "description": "Wow, not bad!",
-      "awarded_count": 56228,
+      "awarded_count": 56229,
       "icon_url": "https://tr.rbxcdn.com/180DAY-9ef0f72c7ef2b4e3c02dcf142cc2c99f/150/150/Image/Png/noFilter"
     },
     "1925297862666401": {
@@ -288,29 +288,11 @@
       "awarded_count": 21452,
       "icon_url": "https://tr.rbxcdn.com/180DAY-e617b68a57ef3ebf3613f3e19e36d038/150/150/Image/Png/noFilter"
     },
-    "2453267729656405": {
-      "name": "[GUARDED] IQ Zeta - NULL\n",
-      "description": "\n!! Note: Leaking this item and its obtainment content will get you banned.\n\n-[ Cosmic King Betrayal - Route 1, \"Bad Ending.\" ]-\n- You did it...\n- But he had a trick ready.\n- He never wanted any good for you. \n- Was that hard to understand?\n\n*goes on and abandons the universe*",
-      "awarded_count": 529,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-80f06ff66074a426a9eb5e7ba00ba7c3/150/150/Image/Png/noFilter"
-    },
-    "2454572152220571": {
-      "name": "IQ Zeta - MIDAS",
-      "description": "Non-guarded item.\nWitness the creation of a brand new world...",
-      "awarded_count": 12876,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-42ac79c7384b286a4db1fbac8515a533/150/150/Image/Png/noFilter"
-    },
     "2559093211122156": {
       "name": "IQ 105 Centillion",
       "description": "This trophy is forged from the same gem as 1 Qi but compressed, somehow giving it gravitational powers.",
       "awarded_count": 18461,
       "icon_url": "https://tr.rbxcdn.com/180DAY-f1a36257c818149a3769c7cb8d1e07c0/150/150/Image/Png/noFilter"
-    },
-    "2570262783951050": {
-      "name": "X.O.D.U.S",
-      "description": "Consider this an achievement, not a challenge.\nObtainable after 100%-ing the game, after ascending and getting every Alpha, Paragon and PKS.\n\nRarity: Legendary \u2606\u2606\u2606\u2606\u2606 \nDifficulty: Transmitted \u2606\u2606\u2606",
-      "awarded_count": 7,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-17d504a519523b8bf3bb4aebd2f9076b/150/150/Image/Png/noFilter"
     },
     "2613779008199113": {
       "name": "IQ 10 Centillion",
@@ -342,16 +324,10 @@
       "awarded_count": 0,
       "icon_url": "https://tr.rbxcdn.com/180DAY-4d7777fde2155e723ea536d4dad61a70/150/150/Image/Png/noFilter"
     },
-    "2893465587816778": {
-      "name": "[GUARDED] IQ Zeta - ZODIAC",
-      "description": "\n!! Note: Leaking this item and its obtainment content will get you banned.\n\n-[ Cosmic King Betrayal - Route 2, \"Good Ending.\" ]-\n- You didnt listen, and possibly saved the universe.\n- We can only wait and see. After all, its the future's job to tell us.\n",
-      "awarded_count": 543,
-      "icon_url": "https://tr.rbxcdn.com/180DAY-555eba5a000ffd403e072c3f49f7b305/150/150/Image/Png/noFilter"
-    },
     "2942042211294488": {
       "name": "IQ 10 Nonillion",
       "description": "No description",
-      "awarded_count": 23209,
+      "awarded_count": 23210,
       "icon_url": "https://tr.rbxcdn.com/180DAY-2bdcc1aa4882774b5b751c793c52a313/150/150/Image/Png/noFilter"
     },
     "2950829612949643": {
@@ -500,7 +476,7 @@
     },
     "4251408367854710": {
       "name": "IQ Myria - Taxis",
-      "description": "Collect an amethyst shard, then fuse it with a taxis base.",
+      "description": "Collect an amethyst shard, then fuse it with a dull blackhole.",
       "awarded_count": 0,
       "icon_url": "https://tr.rbxcdn.com/180DAY-82244d4f4a707cb6c8f85d4cc44d6b19/150/150/Image/Png/noFilter"
     },
@@ -612,8 +588,8 @@
     "136278364647958": "\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57\u0b57",
     "136512838652900": "[ARCHIVED] Christmas"
   },
-  "last_updated": "2026-12-11T19:58:22.028Z",
+  "last_updated": "2026-12-11T20:02:25.445Z",
   "initialized": true,
   "enabled": true,
-  "total_badges": 88
+  "total_badges": 84
 }
